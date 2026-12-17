@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星級廚房大作戰 — 極限廚房挑戰賽大螢幕</title>
+  <title>廚房大作戰 — 極限廚房挑戰賽大螢幕</title>
   <style>
     :root {
       --bg: #FFF8F0;
       --text: #4A3F35;
       --muted: #8C7B6B;
-      --card-shadow: 0 6px 18px rgba(74, 63, 53, 0.08);
+      --card-shadow: 0 4px 12px rgba(74, 63, 53, 0.08);
       --p1-bg: #FFE9E3; --p1-border: #F5B7A6; --p1-accent: #E27A66;
       --p2-bg: #E3F6EE; --p2-border: #A8DFC6; --p2-accent: #4DA681;
       --p3-bg: #EFE7FA; --p3-border: #CBB3EB; --p3-accent: #8B65C2;
@@ -22,58 +22,58 @@
       font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      overflow-y: auto;
     }
 
     /* Top Control Bar */
     header {
       background: #FFFFFF;
-      border-bottom: 3px solid #F0E4D7;
-      padding: 10px 18px;
+      border-bottom: 2px solid #F0E4D7;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
-      box-shadow: 0 3px 10px rgba(74, 63, 53, 0.05);
+      box-shadow: 0 2px 8px rgba(74, 63, 53, 0.05);
       z-index: 10;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; color: #5C4636; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; color: #5C4636; }
     .round-badge {
       background: #FFE5B4;
       color: #8A5A10;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
     .timer-center {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       background: #FFF3E6;
-      padding: 6px 16px;
-      border-radius: 16px;
+      padding: 4px 12px;
+      border-radius: 14px;
       border: 2px solid #F3D5B5;
     }
     #master-timer {
-      font-size: 1.85rem;
+      font-size: 1.5rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: #D46A4E;
-      min-width: 96px;
+      min-width: 78px;
       text-align: center;
     }
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.85rem;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.15s;
@@ -87,15 +87,15 @@
     .btn-purple { background: #8B65C2; }
     .btn-warn { background: #E08E26; }
 
-    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     select {
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 5px 8px;
+      border-radius: 9px;
       border: 2px solid #E6D5C3;
       background: #FFF;
       color: var(--text);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
     }
 
     /* Special Trivia Broadcast Banner */
@@ -105,14 +105,9 @@
       color: #4A2511;
       text-align: center;
       font-weight: 900;
-      font-size: 1rem;
-      padding: 8px 14px;
-      letter-spacing: 0.5px;
-      animation: pulseBg 1.5s infinite alternate;
-    }
-    @keyframes pulseBg {
-      from { filter: brightness(1); }
-      to { filter: brightness(1.06); }
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      letter-spacing: 0.4px;
     }
 
     /* 2x2 Kitchen Grid */
@@ -121,20 +116,19 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 12px;
-      padding: 12px;
+      gap: 9px;
+      padding: 9px;
       min-height: 0;
     }
 
     .kitchen {
-      border-radius: 20px;
-      border: 3px solid;
-      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2.5px solid;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       box-shadow: var(--card-shadow);
       min-height: 0;
-      overflow: hidden;
     }
     .k1 { background: var(--p1-bg); border-color: var(--p1-border); }
     .k2 { background: var(--p2-bg); border-color: var(--p2-border); }
@@ -145,16 +139,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
+      margin-bottom: 6px;
+      gap: 6px;
     }
-    .k-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .k-name { font-size: 1.1rem; font-weight: 900; }
+    .k-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .k-name { font-size: 1rem; font-weight: 900; }
     .k-tags { display: flex; gap: 4px; flex-wrap: wrap; }
     .tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: rgba(255,255,255,0.85);
       color: #5C4636;
@@ -165,11 +159,11 @@
 
     .k-score {
       background: #FFFFFF;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 1rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      font-size: 0.9rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
       white-space: nowrap;
     }
 
@@ -178,20 +172,19 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
       min-height: 0;
     }
     .order-card {
       background: #FFFFFF;
-      border-radius: 16px;
-      padding: 8px;
+      border-radius: 13px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       border: 2px solid rgba(74, 63, 53, 0.08);
-      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
-      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
       min-height: 0;
     }
     .order-card.urgent {
@@ -208,16 +201,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: var(--muted);
     }
     .shape-pill {
       background: #FFF3D6;
       color: #8A5A10;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 6px;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
     }
 
     .burger-svg-wrap {
@@ -226,32 +219,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 60px;
-      max-height: 115px;
+      min-height: 44px;
+      max-height: 74px;
     }
     .burger-svg-wrap svg {
       width: 100%;
       height: 100%;
-      max-width: 118px;
-      max-height: 108px;
+      max-width: 96px;
+      max-height: 72px;
     }
 
     .ingredient-list {
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-align: center;
       color: #5C4636;
-      margin: 2px 0 4px;
-      line-height: 1.25;
+      margin: 1px 0 3px;
+      line-height: 1.2;
     }
 
     .progress-bg {
       width: 100%;
-      height: 7px;
+      height: 6px;
       background: #EFE7DE;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .progress-bar {
       height: 100%;
@@ -267,9 +260,9 @@
     .order-actions button {
       flex: 1;
       border: none;
-      border-radius: 8px;
-      padding: 5px 0;
-      font-size: 0.74rem;
+      border-radius: 7px;
+      padding: 4px 0;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
       color: #fff;
@@ -292,22 +285,22 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #FFFDF9;
-      border-radius: 22px;
+      border-radius: 20px;
       border: 3px solid #F0E0D0;
-      padding: 20px 24px;
+      padding: 18px 22px;
       width: 100%;
       max-width: 600px;
       box-shadow: 0 16px 40px rgba(0,0,0,0.18);
     }
-    .modal h2 { font-size: 1.25rem; margin-bottom: 12px; color: #5C4636; }
+    .modal h2 { font-size: 1.2rem; margin-bottom: 10px; color: #5C4636; }
     .settings-row {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr 1.6fr;
       gap: 8px;
       align-items: center;
-      padding: 8px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed #E8D9C8;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .settings-row input[type="text"] {
       width: 100%;
@@ -316,15 +309,15 @@
       border: 1.5px solid #E0CEBC;
       font-weight: 700;
     }
-    .checks { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; font-weight: 700; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .checks { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 700; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="brand">
-      <h1>🍔 星級廚房大作戰</h1>
+      <h1>🍔 廚房大作戰</h1>
       <span class="round-badge" id="shape-badge">第一回合：正方形 Square</span>
     </div>
 
@@ -401,21 +394,21 @@
     };
 
     let currentRound = 1;
-    let roundSeconds = 600; // 10 minutes
+    let roundSeconds = 600;
     let running = false;
     let orderSeq = 1;
 
     const groups = [
-      { id: 1, name: "奶油草莓組", cls: "k1", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
-      { id: 2, name: "薄荷蘇打組", cls: "k2", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
-      { id: 3, name: "芋泥波波組", cls: "k3", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
-      { id: 4, name: "蜂蜜檸檬組", cls: "k4", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] }
+      { id: 1, name: "group 1", cls: "k1", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
+      { id: 2, name: "group 2", cls: "k2", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
+      { id: 3, name: "group 3", cls: "k3", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
+      { id: 4, name: "group 4", cls: "k4", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] }
     ];
 
     function makeOrder(group) {
       const pool = group.white ? RECIPES : RECIPES.filter(r => !r.layers.includes("white"));
       const recipe = pool[Math.floor(Math.random() * pool.length)];
-      const baseTime = 90; // base 90s per order
+      const baseTime = 90;
       const maxTime = Math.max(30, baseTime - group.penalty);
       return {
         uid: orderSeq++,
@@ -431,26 +424,18 @@
       });
     }
 
-    // Generate cute cartoon SVG layered hamburger
     function renderBurgerSVG(layers, hasToothpick) {
       const width = 120;
       const height = 104;
       const cx = 60;
-      // layers from bottom to top for drawing
       const inner = [...layers].reverse();
-      // Always draw cartoon bottom bun, inner layers, cartoon top bun
-      const middleCount = Math.max(1, inner.length - 2);
       let y = 84;
       let svgParts = [];
 
-      // Soft shadow
       svgParts.push(`<ellipse cx="${cx}" cy="92" rx="40" ry="6" fill="#EBDCCB"/>`);
-
-      // Bottom bun
       svgParts.push(`<rect x="22" y="${y - 10}" width="76" height="14" rx="7" fill="#E8A96B" stroke="#7A4B2A" stroke-width="2.5"/>`);
       y -= 10;
 
-      // Inner layers (exclude first & last brown bun)
       const fillings = inner.slice(1, -1);
       const step = Math.min(11, 44 / Math.max(1, fillings.length));
       fillings.forEach(type => {
@@ -463,21 +448,17 @@
         } else if (type === "white") {
           svgParts.push(`<ellipse cx="${cx}" cy="${y}" rx="37" ry="6.5" fill="#FFFFFF" stroke="#8E7DBE" stroke-width="2.2"/>`);
         } else {
-          // brown patty
           svgParts.push(`<rect x="22" y="${y - 5}" width="76" height="9" rx="4.5" fill="#A66A43" stroke="#5E351A" stroke-width="2"/>`);
         }
         y -= step;
       });
 
-      // Top bun dome
       const bunY = y + 2;
       svgParts.push(`<path d="M20 ${bunY} C20 ${bunY - 30}, 100 ${bunY - 30}, 100 ${bunY} Z" fill="#F4B776" stroke="#7A4B2A" stroke-width="2.5"/>`);
-      // Sesame seeds
       svgParts.push(`<ellipse cx="42" cy="${bunY - 12}" rx="3" ry="1.6" fill="#FFF8E7" transform="rotate(-20 42 ${bunY - 12})"/>`);
       svgParts.push(`<ellipse cx="60" cy="${bunY - 17}" rx="3" ry="1.6" fill="#FFF8E7"/>`);
       svgParts.push(`<ellipse cx="78" cy="${bunY - 12}" rx="3" ry="1.6" fill="#FFF8E7" transform="rotate(20 78 ${bunY - 12})"/>`);
 
-      // Optional toothpick flag if group unlocked toothpick
       if (hasToothpick) {
         const py = bunY - 22;
         svgParts.push(`<line x1="${cx + 12}" y1="${py}" x2="${cx + 12}" y2="${py - 18}" stroke="#C89D6C" stroke-width="2.8" stroke-linecap="round"/>`);
@@ -562,7 +543,6 @@
       renderBoard();
     }
 
-    // Timer tick
     setInterval(() => {
       if (!running) return;
       if (roundSeconds > 0) {
@@ -586,7 +566,6 @@
       renderBoard();
     }, 1000);
 
-    // Controls
     document.getElementById("toggle-timer").addEventListener("click", () => {
       running = !running;
       document.getElementById("toggle-timer").textContent = running ? "暫停回合" : "繼續回合";
@@ -613,7 +592,6 @@
       banner.style.display = banner.style.display === "block" ? "none" : "block";
     });
 
-    // Settings Modal
     function openSettings() {
       const wrap = document.getElementById("settings-rows");
       wrap.innerHTML = groups.map(g => `
@@ -656,7 +634,6 @@
       document.getElementById("rotation-modal").classList.remove("open");
     });
 
-    // Keyboard shortcuts: 1-4 serve first order for each kitchen
     document.addEventListener("keydown", (e) => {
       if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
       if (["1", "2", "3", "4"].includes(e.key)) {
@@ -664,7 +641,6 @@
       }
     });
 
-    // Init
     initOrders();
     renderBoard();
   </script>
