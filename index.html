@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星級廚房大作戰 — 極限廚房挑戰賽大螢幕</title>
+  <style>
+    :root {
+      --bg: #FFF8F0;
+      --text: #4A3F35;
+      --muted: #8C7B6B;
+      --card-shadow: 0 6px 18px rgba(74, 63, 53, 0.08);
+      --p1-bg: #FFE9E3; --p1-border: #F5B7A6; --p1-accent: #E27A66;
+      --p2-bg: #E3F6EE; --p2-border: #A8DFC6; --p2-accent: #4DA681;
+      --p3-bg: #EFE7FA; --p3-border: #CBB3EB; --p3-accent: #8B65C2;
+      --p4-bg: #FFF4D2; --p4-border: #F2D37A; --p4-accent: #D49E2A;
+      --danger: #E05A5A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Control Bar */
+    header {
+      background: #FFFFFF;
+      border-bottom: 3px solid #F0E4D7;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 10px rgba(74, 63, 53, 0.05);
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; color: #5C4636; }
+    .round-badge {
+      background: #FFE5B4;
+      color: #8A5A10;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .timer-center {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFF3E6;
+      padding: 6px 16px;
+      border-radius: 16px;
+      border: 2px solid #F3D5B5;
+    }
+    #master-timer {
+      font-size: 1.85rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #D46A4E;
+      min-width: 96px;
+      text-align: center;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+      color: #fff;
+      background: #D46A4E;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.96); }
+    .btn-secondary { background: #A48F7B; }
+    .btn-mint { background: #4DA681; }
+    .btn-purple { background: #8B65C2; }
+    .btn-warn { background: #E08E26; }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid #E6D5C3;
+      background: #FFF;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    /* Special Trivia Broadcast Banner */
+    #broadcast-banner {
+      display: none;
+      background: linear-gradient(90deg, #FFD670, #FF9770);
+      color: #4A2511;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 8px 14px;
+      letter-spacing: 0.5px;
+      animation: pulseBg 1.5s infinite alternate;
+    }
+    @keyframes pulseBg {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.06); }
+    }
+
+    /* 2x2 Kitchen Grid */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    .kitchen {
+      border-radius: 20px;
+      border: 3px solid;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .k1 { background: var(--p1-bg); border-color: var(--p1-border); }
+    .k2 { background: var(--p2-bg); border-color: var(--p2-border); }
+    .k3 { background: var(--p3-bg); border-color: var(--p3-border); }
+    .k4 { background: var(--p4-bg); border-color: var(--p4-border); }
+
+    .k-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .k-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .k-name { font-size: 1.1rem; font-weight: 900; }
+    .k-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      color: #5C4636;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .tag.penalty { background: #FFE0E0; color: #B83232; }
+    .tag.special { background: #FFF; color: #7C52B5; border-color: #D7C2F5; }
+
+    .k-score {
+      background: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      white-space: nowrap;
+    }
+
+    /* Orders Row */
+    .orders-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      min-height: 0;
+    }
+    .order-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid rgba(74, 63, 53, 0.08);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+      position: relative;
+      min-height: 0;
+    }
+    .order-card.urgent {
+      border-color: var(--danger);
+      animation: shake 0.45s infinite alternate;
+    }
+    @keyframes shake {
+      from { transform: translateX(-1px); }
+      to { transform: translateX(1px); }
+    }
+
+    .order-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .shape-pill {
+      background: #FFF3D6;
+      color: #8A5A10;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+    }
+
+    .burger-svg-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      max-height: 115px;
+    }
+    .burger-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      max-width: 118px;
+      max-height: 108px;
+    }
+
+    .ingredient-list {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+      color: #5C4636;
+      margin: 2px 0 4px;
+      line-height: 1.25;
+    }
+
+    .progress-bg {
+      width: 100%;
+      height: 7px;
+      background: #EFE7DE;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #67C29C;
+      transition: width 0.25s linear, background-color 0.25s;
+    }
+
+    .order-actions {
+      width: 100%;
+      display: flex;
+      gap: 4px;
+    }
+    .order-actions button {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-serve { background: #52B788; }
+    .btn-skip { background: #D88C8C; flex: 0.55 !important; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 63, 53, 0.45);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #FFFDF9;
+      border-radius: 22px;
+      border: 3px solid #F0E0D0;
+      padding: 20px 24px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    }
+    .modal h2 { font-size: 1.25rem; margin-bottom: 12px; color: #5C4636; }
+    .settings-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1.6fr;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #E8D9C8;
+      font-size: 0.85rem;
+    }
+    .settings-row input[type="text"] {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #E0CEBC;
+      font-weight: 700;
+    }
+    .checks { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; font-weight: 700; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>🍔 星級廚房大作戰</h1>
+      <span class="round-badge" id="shape-badge">第一回合：正方形 Square</span>
+    </div>
+
+    <div class="timer-center">
+      <div id="master-timer">10:00</div>
+      <button class="btn btn-mint" id="toggle-timer">開始回合</button>
+      <button class="btn btn-secondary" id="reset-round">重設</button>
+    </div>
+
+    <div class="controls">
+      <select id="round-select" title="選擇回合">
+        <option value="1">第 1 回合 (正方形)</option>
+        <option value="2">第 2 回合 (平面星星)</option>
+        <option value="3">第 3 回合 (圓形)</option>
+      </select>
+      <button class="btn btn-warn" id="btn-trivia">⚡ 特殊問答</button>
+      <button class="btn btn-purple" id="btn-settings">⚙️ 第一階段設定</button>
+    </div>
+  </header>
+
+  <div id="broadcast-banner">
+    ⚡ 特殊問答挑戰啟動！最快完成的組別可前往領取區獲取「牙籤 / 魚絲」特殊食材！
+  </div>
+
+  <main id="board"></main>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <h2>⚙️ 第一階段獎懲與特殊食材設定</h2>
+      <div id="settings-rows"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="close-settings">關閉</button>
+        <button class="btn btn-mint" id="save-settings">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rotation Reminder Modal -->
+  <div class="modal-backdrop" id="rotation-modal">
+    <div class="modal" style="text-align:center; max-width:440px;">
+      <h2>🔄 回合結束！請輪換崗位</h2>
+      <p style="font-size:0.95rem; line-height:1.6; color:#5C4636; margin-bottom:14px;">
+        請各組廚房內的組員交換崗位：<br/>
+        <strong>① 備料區 → ② 加工區 → ③ 成品區</strong>
+      </p>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn btn-mint" id="close-rotation">明白，繼續下一回合</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROUND_INFO = {
+      1: { name: "第一回合", shape: "正方形 Square", icon: "■" },
+      2: { name: "第二回合", shape: "平面星星形 Flat Star", icon: "★" },
+      3: { name: "第三回合", shape: "圓形 Circle", icon: "●" }
+    };
+
+    const RECIPES = [
+      { name: "經典芝士堡", pts: 20, layers: ["brown", "yellow", "green", "brown"] },
+      { name: "田園番茄堡", pts: 25, layers: ["brown", "red", "green", "yellow", "brown"] },
+      { name: "雙層芝士堡", pts: 30, layers: ["brown", "yellow", "red", "yellow", "brown"] },
+      { name: "主廚特餐堡", pts: 35, layers: ["brown", "white", "red", "green", "yellow", "brown"] },
+      { name: "清爽生菜堡", pts: 20, layers: ["brown", "green", "red", "brown"] }
+    ];
+
+    const COLOR_LABEL = {
+      brown: "棕",
+      green: "綠",
+      red: "紅",
+      yellow: "黃",
+      white: "白"
+    };
+
+    let currentRound = 1;
+    let roundSeconds = 600; // 10 minutes
+    let running = false;
+    let orderSeq = 1;
+
+    const groups = [
+      { id: 1, name: "奶油草莓組", cls: "k1", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
+      { id: 2, name: "薄荷蘇打組", cls: "k2", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
+      { id: 3, name: "芋泥波波組", cls: "k3", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
+      { id: 4, name: "蜂蜜檸檬組", cls: "k4", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] }
+    ];
+
+    function makeOrder(group) {
+      const pool = group.white ? RECIPES : RECIPES.filter(r => !r.layers.includes("white"));
+      const recipe = pool[Math.floor(Math.random() * pool.length)];
+      const baseTime = 90; // base 90s per order
+      const maxTime = Math.max(30, baseTime - group.penalty);
+      return {
+        uid: orderSeq++,
+        recipe,
+        timeLeft: maxTime,
+        maxTime
+      };
+    }
+
+    function initOrders() {
+      groups.forEach(g => {
+        g.orders = [makeOrder(g), makeOrder(g), makeOrder(g)];
+      });
+    }
+
+    // Generate cute cartoon SVG layered hamburger
+    function renderBurgerSVG(layers, hasToothpick) {
+      const width = 120;
+      const height = 104;
+      const cx = 60;
+      // layers from bottom to top for drawing
+      const inner = [...layers].reverse();
+      // Always draw cartoon bottom bun, inner layers, cartoon top bun
+      const middleCount = Math.max(1, inner.length - 2);
+      let y = 84;
+      let svgParts = [];
+
+      // Soft shadow
+      svgParts.push(`<ellipse cx="${cx}" cy="92" rx="40" ry="6" fill="#EBDCCB"/>`);
+
+      // Bottom bun
+      svgParts.push(`<rect x="22" y="${y - 10}" width="76" height="14" rx="7" fill="#E8A96B" stroke="#7A4B2A" stroke-width="2.5"/>`);
+      y -= 10;
+
+      // Inner layers (exclude first & last brown bun)
+      const fillings = inner.slice(1, -1);
+      const step = Math.min(11, 44 / Math.max(1, fillings.length));
+      fillings.forEach(type => {
+        if (type === "green") {
+          svgParts.push(`<path d="M18 ${y} Q26 ${y-6} 34 ${y} T50 ${y} T66 ${y} T82 ${y} T102 ${y} L100 ${y+6} L20 ${y+6} Z" fill="#7BD389" stroke="#3B7A4A" stroke-width="2"/>`);
+        } else if (type === "red") {
+          svgParts.push(`<rect x="21" y="${y - 4}" width="78" height="8" rx="4" fill="#F26D6D" stroke="#8C2F2F" stroke-width="2"/>`);
+        } else if (type === "yellow") {
+          svgParts.push(`<path d="M20 ${y - 2} L100 ${y - 2} L102 ${y + 5} L76 ${y + 4} L68 ${y + 10} L58 ${y + 4} L18 ${y + 5} Z" fill="#FFD166" stroke="#9C6B14" stroke-width="2"/>`);
+        } else if (type === "white") {
+          svgParts.push(`<ellipse cx="${cx}" cy="${y}" rx="37" ry="6.5" fill="#FFFFFF" stroke="#8E7DBE" stroke-width="2.2"/>`);
+        } else {
+          // brown patty
+          svgParts.push(`<rect x="22" y="${y - 5}" width="76" height="9" rx="4.5" fill="#A66A43" stroke="#5E351A" stroke-width="2"/>`);
+        }
+        y -= step;
+      });
+
+      // Top bun dome
+      const bunY = y + 2;
+      svgParts.push(`<path d="M20 ${bunY} C20 ${bunY - 30}, 100 ${bunY - 30}, 100 ${bunY} Z" fill="#F4B776" stroke="#7A4B2A" stroke-width="2.5"/>`);
+      // Sesame seeds
+      svgParts.push(`<ellipse cx="42" cy="${bunY - 12}" rx="3" ry="1.6" fill="#FFF8E7" transform="rotate(-20 42 ${bunY - 12})"/>`);
+      svgParts.push(`<ellipse cx="60" cy="${bunY - 17}" rx="3" ry="1.6" fill="#FFF8E7"/>`);
+      svgParts.push(`<ellipse cx="78" cy="${bunY - 12}" rx="3" ry="1.6" fill="#FFF8E7" transform="rotate(20 78 ${bunY - 12})"/>`);
+
+      // Optional toothpick flag if group unlocked toothpick
+      if (hasToothpick) {
+        const py = bunY - 22;
+        svgParts.push(`<line x1="${cx + 12}" y1="${py}" x2="${cx + 12}" y2="${py - 18}" stroke="#C89D6C" stroke-width="2.8" stroke-linecap="round"/>`);
+        svgParts.push(`<polygon points="${cx + 12},${py - 18} ${cx + 30},${py - 13} ${cx + 12},${py - 8}" fill="#FF8FA3" stroke="#A63D55" stroke-width="1.5"/>`);
+      }
+
+      return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${svgParts.join("")}</svg>`;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderBoard() {
+      const info = ROUND_INFO[currentRound];
+      document.getElementById("shape-badge").textContent = `${info.name}：${info.shape}`;
+      document.getElementById("master-timer").textContent = formatTime(roundSeconds);
+
+      const board = document.getElementById("board");
+      board.innerHTML = groups.map(g => {
+        const tags = [];
+        if (g.penalty > 0) tags.push(`<span class="tag penalty">-${g.penalty}s 時限</span>`);
+        if (g.white) tags.push(`<span class="tag special">白星紙</span>`);
+        if (g.toothpick) tags.push(`<span class="tag special">牙籤</span>`);
+        if (g.string) tags.push(`<span class="tag special">魚絲</span>`);
+
+        const ordersHtml = g.orders.map((o, idx) => {
+          const pct = Math.max(0, (o.timeLeft / o.maxTime) * 100);
+          const barColor = pct > 50 ? "#52B788" : pct > 25 ? "#F4A261" : "#E05A5A";
+          const urgent = o.timeLeft <= 15 ? "urgent" : "";
+          const labelStr = o.recipe.layers.map(c => COLOR_LABEL[c]).join("・");
+          return `
+            <div class="order-card ${urgent}">
+              <div class="order-top">
+                <span>+${o.recipe.pts}分</span>
+                <span class="shape-pill">${info.icon} ${o.timeLeft}s</span>
+              </div>
+              <div class="burger-svg-wrap">
+                ${renderBurgerSVG(o.recipe.layers, g.toothpick)}
+              </div>
+              <div class="ingredient-list">${o.recipe.name}<br/>(${labelStr})</div>
+              <div class="progress-bg">
+                <div class="progress-bar" style="width:${pct}%; background:${barColor};"></div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-serve" onclick="serveOrder(${g.id}, ${idx})">✓ 完成</button>
+                <button class="btn-skip" onclick="skipOrder(${g.id}, ${idx})">↺</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="kitchen ${g.cls}">
+            <div class="k-header">
+              <div class="k-title-wrap">
+                <span class="k-name">[${g.id}] ${g.name}</span>
+                <div class="k-tags">${tags.join("")}</div>
+              </div>
+              <div class="k-score">⭐ ${g.score} 分</div>
+            </div>
+            <div class="orders-grid">${ordersHtml}</div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function serveOrder(groupId, idx) {
+      const g = groups.find(x => x.id === groupId);
+      if (!g) return;
+      g.score += g.orders[idx].recipe.pts;
+      g.orders[idx] = makeOrder(g);
+      renderBoard();
+    }
+
+    function skipOrder(groupId, idx) {
+      const g = groups.find(x => x.id === groupId);
+      if (!g) return;
+      g.orders[idx] = makeOrder(g);
+      renderBoard();
+    }
+
+    // Timer tick
+    setInterval(() => {
+      if (!running) return;
+      if (roundSeconds > 0) {
+        roundSeconds--;
+      } else {
+        running = false;
+        document.getElementById("toggle-timer").textContent = "開始回合";
+        document.getElementById("rotation-modal").classList.add("open");
+      }
+
+      groups.forEach(g => {
+        g.orders.forEach((o, i) => {
+          if (o.timeLeft > 0) {
+            o.timeLeft--;
+          } else {
+            g.score = Math.max(0, g.score - 5);
+            g.orders[i] = makeOrder(g);
+          }
+        });
+      });
+      renderBoard();
+    }, 1000);
+
+    // Controls
+    document.getElementById("toggle-timer").addEventListener("click", () => {
+      running = !running;
+      document.getElementById("toggle-timer").textContent = running ? "暫停回合" : "繼續回合";
+    });
+
+    document.getElementById("reset-round").addEventListener("click", () => {
+      running = false;
+      roundSeconds = 600;
+      document.getElementById("toggle-timer").textContent = "開始回合";
+      initOrders();
+      renderBoard();
+    });
+
+    document.getElementById("round-select").addEventListener("change", (e) => {
+      currentRound = Number(e.target.value);
+      roundSeconds = 600;
+      running = false;
+      document.getElementById("toggle-timer").textContent = "開始回合";
+      renderBoard();
+    });
+
+    document.getElementById("btn-trivia").addEventListener("click", () => {
+      const banner = document.getElementById("broadcast-banner");
+      banner.style.display = banner.style.display === "block" ? "none" : "block";
+    });
+
+    // Settings Modal
+    function openSettings() {
+      const wrap = document.getElementById("settings-rows");
+      wrap.innerHTML = groups.map(g => `
+        <div class="settings-row">
+          <input type="text" id="set-name-${g.id}" value="${g.name}" />
+          <select id="set-pen-${g.id}">
+            <option value="0" ${g.penalty === 0 ? "selected" : ""}>無扣減 (0s)</option>
+            <option value="10" ${g.penalty === 10 ? "selected" : ""}>-10 秒</option>
+            <option value="20" ${g.penalty === 20 ? "selected" : ""}>-20 秒</option>
+            <option value="30" ${g.penalty === 30 ? "selected" : ""}>-30 秒</option>
+          </select>
+          <div class="checks">
+            <label><input type="checkbox" id="set-w-${g.id}" ${g.white ? "checked" : ""}/> 白星紙</label>
+            <label><input type="checkbox" id="set-t-${g.id}" ${g.toothpick ? "checked" : ""}/> 牙籤</label>
+            <label><input type="checkbox" id="set-s-${g.id}" ${g.string ? "checked" : ""}/> 魚絲</label>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("settings-modal").classList.add("open");
+    }
+
+    document.getElementById("btn-settings").addEventListener("click", openSettings);
+    document.getElementById("close-settings").addEventListener("click", () => {
+      document.getElementById("settings-modal").classList.remove("open");
+    });
+    document.getElementById("save-settings").addEventListener("click", () => {
+      groups.forEach(g => {
+        g.name = document.getElementById(`set-name-${g.id}`).value.trim() || g.name;
+        g.penalty = Number(document.getElementById(`set-pen-${g.id}`).value);
+        g.white = document.getElementById(`set-w-${g.id}`).checked;
+        g.toothpick = document.getElementById(`set-t-${g.id}`).checked;
+        g.string = document.getElementById(`set-s-${g.id}`).checked;
+      });
+      initOrders();
+      renderBoard();
+      document.getElementById("settings-modal").classList.remove("open");
+    });
+
+    document.getElementById("close-rotation").addEventListener("click", () => {
+      document.getElementById("rotation-modal").classList.remove("open");
+    });
+
+    // Keyboard shortcuts: 1-4 serve first order for each kitchen
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        serveOrder(Number(e.key), 0);
+      }
+    });
+
+    // Init
+    initOrders();
+    renderBoard();
+  </script>
+</body>
+</html>
