@@ -9,7 +9,7 @@
       --bg: #FFF8F0;
       --text: #4A3F35;
       --muted: #8C7B6B;
-      --card-shadow: 0 4px 12px rgba(74, 63, 53, 0.08);
+      --card-shadow: 0 3px 10px rgba(74, 63, 53, 0.07);
       --p1-bg: #FFE9E3; --p1-border: #F5B7A6; --p1-accent: #E27A66;
       --p2-bg: #E3F6EE; --p2-border: #A8DFC6; --p2-accent: #4DA681;
       --p3-bg: #EFE7FA; --p3-border: #CBB3EB; --p3-accent: #8B65C2;
@@ -22,7 +22,7 @@
       font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
@@ -32,48 +32,48 @@
     header {
       background: #FFFFFF;
       border-bottom: 2px solid #F0E4D7;
-      padding: 7px 14px;
+      padding: 5px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      box-shadow: 0 2px 8px rgba(74, 63, 53, 0.05);
+      box-shadow: 0 2px 6px rgba(74, 63, 53, 0.05);
       z-index: 10;
     }
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .brand h1 { font-size: 1.05rem; font-weight: 800; color: #5C4636; }
+    .brand { display: flex; align-items: center; gap: 6px; }
+    .brand h1 { font-size: 0.98rem; font-weight: 800; color: #5C4636; }
     .round-badge {
       background: #FFE5B4;
       color: #8A5A10;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
     .timer-center {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: #FFF3E6;
-      padding: 4px 12px;
-      border-radius: 14px;
-      border: 2px solid #F3D5B5;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #F3D5B5;
     }
     #master-timer {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: #D46A4E;
-      min-width: 78px;
+      min-width: 68px;
       text-align: center;
     }
     .btn {
       border: none;
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.15s;
@@ -85,29 +85,16 @@
     .btn-secondary { background: #A48F7B; }
     .btn-mint { background: #4DA681; }
     .btn-purple { background: #8B65C2; }
-    .btn-warn { background: #E08E26; }
 
     .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     select {
-      padding: 5px 8px;
-      border-radius: 9px;
-      border: 2px solid #E6D5C3;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #E6D5C3;
       background: #FFF;
       color: var(--text);
       font-weight: 700;
-      font-size: 0.8rem;
-    }
-
-    /* Special Trivia Broadcast Banner */
-    #broadcast-banner {
-      display: none;
-      background: linear-gradient(90deg, #FFD670, #FF9770);
-      color: #4A2511;
-      text-align: center;
-      font-weight: 900;
-      font-size: 0.92rem;
-      padding: 6px 12px;
-      letter-spacing: 0.4px;
+      font-size: 0.76rem;
     }
 
     /* 2x2 Kitchen Grid */
@@ -115,16 +102,15 @@
       flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 9px;
-      padding: 9px;
-      min-height: 0;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 7px;
+      padding: 7px 9px 9px;
     }
 
     .kitchen {
-      border-radius: 16px;
-      border: 2.5px solid;
-      padding: 8px 10px;
+      border-radius: 14px;
+      border: 2px solid;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       box-shadow: var(--card-shadow);
@@ -139,14 +125,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       gap: 6px;
     }
     .k-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .k-name { font-size: 1rem; font-weight: 900; }
+    .k-name { font-size: 0.92rem; font-weight: 900; }
     .k-tags { display: flex; gap: 4px; flex-wrap: wrap; }
     .tag {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
@@ -155,15 +141,14 @@
       border: 1px solid rgba(0,0,0,0.08);
     }
     .tag.penalty { background: #FFE0E0; color: #B83232; }
-    .tag.special { background: #FFF; color: #7C52B5; border-color: #D7C2F5; }
 
     .k-score {
       background: #FFFFFF;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 0.9rem;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      font-size: 0.82rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
       white-space: nowrap;
     }
 
@@ -177,14 +162,14 @@
     }
     .order-card {
       background: #FFFFFF;
-      border-radius: 13px;
-      padding: 6px;
+      border-radius: 11px;
+      padding: 5px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      border: 2px solid rgba(74, 63, 53, 0.08);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1.5px solid rgba(74, 63, 53, 0.08);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
       min-height: 0;
     }
     .order-card.urgent {
@@ -201,7 +186,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
       color: var(--muted);
     }
@@ -209,8 +194,8 @@
       background: #FFF3D6;
       color: #8A5A10;
       padding: 1px 5px;
-      border-radius: 6px;
-      font-size: 0.65rem;
+      border-radius: 5px;
+      font-size: 0.62rem;
     }
 
     .burger-svg-wrap {
@@ -219,32 +204,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      max-height: 74px;
+      min-height: 36px;
+      max-height: 56px;
     }
     .burger-svg-wrap svg {
       width: 100%;
       height: 100%;
-      max-width: 96px;
-      max-height: 72px;
+      max-width: 78px;
+      max-height: 54px;
     }
 
     .ingredient-list {
-      font-size: 0.66rem;
+      font-size: 0.63rem;
       font-weight: 700;
       text-align: center;
       color: #5C4636;
-      margin: 1px 0 3px;
-      line-height: 1.2;
+      margin: 1px 0 2px;
+      line-height: 1.15;
     }
 
     .progress-bg {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: #EFE7DE;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .progress-bar {
       height: 100%;
@@ -260,9 +245,9 @@
     .order-actions button {
       flex: 1;
       border: none;
-      border-radius: 7px;
-      padding: 4px 0;
-      font-size: 0.7rem;
+      border-radius: 6px;
+      padding: 3px 0;
+      font-size: 0.66rem;
       font-weight: 800;
       cursor: pointer;
       color: #fff;
@@ -289,14 +274,14 @@
       border: 3px solid #F0E0D0;
       padding: 18px 22px;
       width: 100%;
-      max-width: 600px;
+      max-width: 480px;
       box-shadow: 0 16px 40px rgba(0,0,0,0.18);
     }
-    .modal h2 { font-size: 1.2rem; margin-bottom: 10px; color: #5C4636; }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 10px; color: #5C4636; }
     .settings-row {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr 1.6fr;
-      gap: 8px;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
       align-items: center;
       padding: 7px 0;
       border-bottom: 1px dashed #E8D9C8;
@@ -309,7 +294,6 @@
       border: 1.5px solid #E0CEBC;
       font-weight: 700;
     }
-    .checks { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 700; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
   </style>
 </head>
@@ -333,21 +317,16 @@
         <option value="2">第 2 回合 (平面星星)</option>
         <option value="3">第 3 回合 (圓形)</option>
       </select>
-      <button class="btn btn-warn" id="btn-trivia">⚡ 特殊問答</button>
-      <button class="btn btn-purple" id="btn-settings">⚙️ 第一階段設定</button>
+      <button class="btn btn-purple" id="btn-settings">⚙️ 組別與時限設定</button>
     </div>
   </header>
-
-  <div id="broadcast-banner">
-    ⚡ 特殊問答挑戰啟動！最快完成的組別可前往領取區獲取「牙籤 / 魚絲」特殊食材！
-  </div>
 
   <main id="board"></main>
 
   <!-- Settings Modal -->
   <div class="modal-backdrop" id="settings-modal">
     <div class="modal">
-      <h2>⚙️ 第一階段獎懲與特殊食材設定</h2>
+      <h2>⚙️ 組別名稱與時限設定</h2>
       <div id="settings-rows"></div>
       <div class="modal-footer">
         <button class="btn btn-secondary" id="close-settings">關閉</button>
@@ -381,7 +360,6 @@
       { name: "經典芝士堡", pts: 20, layers: ["brown", "yellow", "green", "brown"] },
       { name: "田園番茄堡", pts: 25, layers: ["brown", "red", "green", "yellow", "brown"] },
       { name: "雙層芝士堡", pts: 30, layers: ["brown", "yellow", "red", "yellow", "brown"] },
-      { name: "主廚特餐堡", pts: 35, layers: ["brown", "white", "red", "green", "yellow", "brown"] },
       { name: "清爽生菜堡", pts: 20, layers: ["brown", "green", "red", "brown"] }
     ];
 
@@ -389,8 +367,7 @@
       brown: "棕",
       green: "綠",
       red: "紅",
-      yellow: "黃",
-      white: "白"
+      yellow: "黃"
     };
 
     let currentRound = 1;
@@ -399,15 +376,14 @@
     let orderSeq = 1;
 
     const groups = [
-      { id: 1, name: "group 1", cls: "k1", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
-      { id: 2, name: "group 2", cls: "k2", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
-      { id: 3, name: "group 3", cls: "k3", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] },
-      { id: 4, name: "group 4", cls: "k4", score: 0, penalty: 0, white: false, toothpick: false, string: false, orders: [] }
+      { id: 1, name: "group 1", cls: "k1", score: 0, penalty: 0, orders: [] },
+      { id: 2, name: "group 2", cls: "k2", score: 0, penalty: 0, orders: [] },
+      { id: 3, name: "group 3", cls: "k3", score: 0, penalty: 0, orders: [] },
+      { id: 4, name: "group 4", cls: "k4", score: 0, penalty: 0, orders: [] }
     ];
 
     function makeOrder(group) {
-      const pool = group.white ? RECIPES : RECIPES.filter(r => !r.layers.includes("white"));
-      const recipe = pool[Math.floor(Math.random() * pool.length)];
+      const recipe = RECIPES[Math.floor(Math.random() * RECIPES.length)];
       const baseTime = 90;
       const maxTime = Math.max(30, baseTime - group.penalty);
       return {
@@ -424,7 +400,7 @@
       });
     }
 
-    function renderBurgerSVG(layers, hasToothpick) {
+    function renderBurgerSVG(layers) {
       const width = 120;
       const height = 104;
       const cx = 60;
@@ -445,8 +421,6 @@
           svgParts.push(`<rect x="21" y="${y - 4}" width="78" height="8" rx="4" fill="#F26D6D" stroke="#8C2F2F" stroke-width="2"/>`);
         } else if (type === "yellow") {
           svgParts.push(`<path d="M20 ${y - 2} L100 ${y - 2} L102 ${y + 5} L76 ${y + 4} L68 ${y + 10} L58 ${y + 4} L18 ${y + 5} Z" fill="#FFD166" stroke="#9C6B14" stroke-width="2"/>`);
-        } else if (type === "white") {
-          svgParts.push(`<ellipse cx="${cx}" cy="${y}" rx="37" ry="6.5" fill="#FFFFFF" stroke="#8E7DBE" stroke-width="2.2"/>`);
         } else {
           svgParts.push(`<rect x="22" y="${y - 5}" width="76" height="9" rx="4.5" fill="#A66A43" stroke="#5E351A" stroke-width="2"/>`);
         }
@@ -458,12 +432,6 @@
       svgParts.push(`<ellipse cx="42" cy="${bunY - 12}" rx="3" ry="1.6" fill="#FFF8E7" transform="rotate(-20 42 ${bunY - 12})"/>`);
       svgParts.push(`<ellipse cx="60" cy="${bunY - 17}" rx="3" ry="1.6" fill="#FFF8E7"/>`);
       svgParts.push(`<ellipse cx="78" cy="${bunY - 12}" rx="3" ry="1.6" fill="#FFF8E7" transform="rotate(20 78 ${bunY - 12})"/>`);
-
-      if (hasToothpick) {
-        const py = bunY - 22;
-        svgParts.push(`<line x1="${cx + 12}" y1="${py}" x2="${cx + 12}" y2="${py - 18}" stroke="#C89D6C" stroke-width="2.8" stroke-linecap="round"/>`);
-        svgParts.push(`<polygon points="${cx + 12},${py - 18} ${cx + 30},${py - 13} ${cx + 12},${py - 8}" fill="#FF8FA3" stroke="#A63D55" stroke-width="1.5"/>`);
-      }
 
       return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${svgParts.join("")}</svg>`;
     }
@@ -483,9 +451,6 @@
       board.innerHTML = groups.map(g => {
         const tags = [];
         if (g.penalty > 0) tags.push(`<span class="tag penalty">-${g.penalty}s 時限</span>`);
-        if (g.white) tags.push(`<span class="tag special">白星紙</span>`);
-        if (g.toothpick) tags.push(`<span class="tag special">牙籤</span>`);
-        if (g.string) tags.push(`<span class="tag special">魚絲</span>`);
 
         const ordersHtml = g.orders.map((o, idx) => {
           const pct = Math.max(0, (o.timeLeft / o.maxTime) * 100);
@@ -499,7 +464,7 @@
                 <span class="shape-pill">${info.icon} ${o.timeLeft}s</span>
               </div>
               <div class="burger-svg-wrap">
-                ${renderBurgerSVG(o.recipe.layers, g.toothpick)}
+                ${renderBurgerSVG(o.recipe.layers)}
               </div>
               <div class="ingredient-list">${o.recipe.name}<br/>(${labelStr})</div>
               <div class="progress-bg">
@@ -587,11 +552,6 @@
       renderBoard();
     });
 
-    document.getElementById("btn-trivia").addEventListener("click", () => {
-      const banner = document.getElementById("broadcast-banner");
-      banner.style.display = banner.style.display === "block" ? "none" : "block";
-    });
-
     function openSettings() {
       const wrap = document.getElementById("settings-rows");
       wrap.innerHTML = groups.map(g => `
@@ -603,11 +563,6 @@
             <option value="20" ${g.penalty === 20 ? "selected" : ""}>-20 秒</option>
             <option value="30" ${g.penalty === 30 ? "selected" : ""}>-30 秒</option>
           </select>
-          <div class="checks">
-            <label><input type="checkbox" id="set-w-${g.id}" ${g.white ? "checked" : ""}/> 白星紙</label>
-            <label><input type="checkbox" id="set-t-${g.id}" ${g.toothpick ? "checked" : ""}/> 牙籤</label>
-            <label><input type="checkbox" id="set-s-${g.id}" ${g.string ? "checked" : ""}/> 魚絲</label>
-          </div>
         </div>
       `).join("");
       document.getElementById("settings-modal").classList.add("open");
@@ -621,9 +576,6 @@
       groups.forEach(g => {
         g.name = document.getElementById(`set-name-${g.id}`).value.trim() || g.name;
         g.penalty = Number(document.getElementById(`set-pen-${g.id}`).value);
-        g.white = document.getElementById(`set-w-${g.id}`).checked;
-        g.toothpick = document.getElementById(`set-t-${g.id}`).checked;
-        g.string = document.getElementById(`set-s-${g.id}`).checked;
       });
       initOrders();
       renderBoard();
